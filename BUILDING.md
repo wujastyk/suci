@@ -163,11 +163,12 @@ need changing.
 
 ## Status on macOS and Windows
 
-Sūcī was developed and tested on Linux. The code is portable and the
-automatic GitHub builds compile and test it on macOS and Windows, but the
-interface has not yet been tried by a person on those systems. One thing to
-check there: **Copy reference** puts rich text (with italics) on the
-clipboard; if italics are lost when pasting into Mail or Word, please report it.
+Sūcī was developed and tested on Linux, and is also in use on an Apple
+Silicon Mac. The automatic GitHub builds compile and test it on macOS and
+Windows, but the interface has not yet been tried by a person on Windows or
+on an Intel Mac. One thing to check on any of these: **Copy reference** puts
+rich text (with italics) on the clipboard; if italics are lost when pasting
+into Mail or Word, please report it.
 
 ---
 
