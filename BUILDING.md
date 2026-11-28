@@ -77,7 +77,8 @@ Works on macOS 12 or later, on both Apple Silicon and Intel Macs.
 
    The first time you open it, macOS may say the app is from an unidentified
    developer: right-click (or Control-click) **Suci.app** in Applications and choose
-   **Open**, then **Open** again. This is needed only once.
+   **Open**, then **Open** again. On macOS 15 or later, go to **System Settings →
+   Privacy & Security** and click **Open Anyway** instead. This is needed only once.
 
 **Notes for macOS**
 
@@ -193,5 +194,8 @@ Every push to GitHub builds and tests Sūcī on Linux, macOS and Windows
 git tag v0.3.1 && git push origin v0.3.1
 ```
 
-publishes a GitHub Release with the Linux `.deb` and the Windows `.zip`
-attached. macOS users build with the steps above.
+publishes a GitHub Release with the Linux `.deb`, the Windows `.zip` and the
+macOS `.zip` attached, and adds the "How to install" section from
+`packaging/release-install-notes.md` to the release notes. The macOS app is
+for Apple Silicon and needs Homebrew's GTK on the Mac that runs it; Intel Mac
+users build with the steps above.

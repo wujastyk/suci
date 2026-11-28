@@ -53,7 +53,11 @@ Then start **Sūcī** from the menu, or run `suci path/to/library.bib`.
 **Windows 10/11:** download `suci-…-windows-x64.zip` from **[Releases](https://github.com/wujastyk/suci/releases)**, unzip it
 anywhere, and start **Suci.bat**.
 
-**macOS:** build it yourself, see below. It takes about ten minutes, mostly waiting.
+**macOS (Apple chip, M1 or later):** install [Homebrew](https://brew.sh), run
+`brew install gtk4 adwaita-icon-theme librsvg` in Terminal, then download `suci-…-macos-arm64.zip` from
+**[Releases](https://github.com/wujastyk/suci/releases)**, unzip it and drag **Suci** to Applications. The first time you
+open it, macOS will say it cannot check the app: go to **System Settings → Privacy & Security** and click **Open Anyway**.
+On an Intel Mac, build it yourself, see below.
 
 Sūcī reopens the last library on the next start; the ▾ beside the Open button lists the last ten.
 
