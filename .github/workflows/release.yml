@@ -70,8 +70,9 @@ jobs:
           files: ${{ steps.zip.outputs.path }}
 
   macos:
-    # Checks that Sūcī builds and passes its tests on macOS. The .app it makes
-    # depends on Homebrew's GTK, so it is kept as a build artifact only.
+    # Builds and tests Sūcī on macOS. The .app it makes is not self-contained:
+    # it needs Homebrew's GTK on the Mac that runs it
+    # (brew install gtk4 adwaita-icon-theme librsvg).
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -89,3 +90,15 @@ jobs:
         with:
           name: suci-macos-app
           path: target/macos/Suci-macos.zip
+      - name: Name the zip for the release
+        id: zip
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          path="target/macos/suci-${GITHUB_REF_NAME#v}-macos-$(uname -m).zip"
+          cp target/macos/Suci-macos.zip "$path"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.zip.outputs.path }}
